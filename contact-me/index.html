@@ -445,6 +445,8 @@
       width: 100%;
       max-width: 640px;
       min-width: 0;
+      /* Lets the form card match one grid column at any container width */
+      container-type: inline-size;
     }
 
     .projects-heading {
@@ -588,6 +590,193 @@
     @media (max-width: 360px) {
       .contact-card {
         padding: 24px 16px;
+      }
+    }
+
+    /* -----------------------------------------------------------
+       Contact form card (full width of the card grid)
+    ----------------------------------------------------------- */
+    .contact-card.form-card {
+      position: relative;
+      width: 100%;
+      margin: 0 0 16px 0;
+      padding: 20px 24px;
+      overflow: hidden;
+    }
+
+    /* Two columns that line up with the card grid below:
+       name + email on the left, a message box of the same height on the right,
+       and the send button centered at the bottom of the card */
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(46px, 1fr) minmax(46px, 1fr) auto;
+      gap: 12px 16px;
+      width: 100%;
+      margin: 0;
+      text-align: left;
+    }
+
+    .contact-form #contactName {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .contact-form #contactEmail {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .contact-form #contactMessage {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .contact-form #contactSubmit {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-self: center;
+    }
+
+    /* Grid collapses to one column: stack the form fields as well */
+    @container (max-width: 495px) {
+      .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 8px;
+      }
+
+      .contact-form #contactName,
+      .contact-form #contactEmail,
+      .contact-form #contactMessage,
+      .contact-form #contactSubmit {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .contact-form input.form-field {
+        height: 40px;
+      }
+
+      .contact-form textarea.form-field {
+        height: 96px;
+      }
+
+      .contact-form #contactSubmit {
+        justify-self: center;
+      }
+    }
+
+    .contact-form .form-field {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0 12px;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      outline: none;
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-form input.form-field {
+      height: auto;
+      min-height: 38px;
+      align-self: stretch;
+    }
+
+    .contact-form textarea.form-field {
+      height: auto;
+      min-height: 0;
+      align-self: stretch;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      resize: none;
+      line-height: 1.4;
+    }
+
+    .contact-form .form-field::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .contact-form .form-field:hover {
+      border-color: rgba(180, 205, 255, 0.24);
+    }
+
+    .contact-form .form-field:focus {
+      border-color: rgba(0, 200, 255, 0.55);
+      background: rgba(0, 140, 255, 0.07);
+      box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.12);
+    }
+
+    .contact-form .form-field.invalid {
+      border-color: rgba(255, 110, 130, 0.75);
+      box-shadow: 0 0 0 3px rgba(255, 110, 130, 0.12);
+    }
+
+    .contact-card .contact-form .open-project-btn {
+      margin-top: 0;
+      padding: 10px 28px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .contact-card .contact-form .open-project-btn:disabled {
+      opacity: 0.6;
+      cursor: progress;
+      transform: none;
+    }
+
+    /* Success / error message shown over the form, so the card never changes size */
+    .form-status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      background: rgba(6, 12, 28, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .form-status.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .form-status svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--c-cyan);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .form-status.error svg {
+      stroke: rgba(255, 110, 130, 0.95);
+    }
+
+    @media (max-width: 680px) {
+      /* 16px prevents automatic zoom on iOS when a field is focused */
+      .contact-form .form-field {
+        font-size: 16px;
       }
     }
 
@@ -786,7 +975,7 @@
     }
 
     /* =============================================================
-       CUSTOM DOT CURSOR  (فقط برای ماوس؛ روی لمسی فعال نمی‌شود)
+       CUSTOM DOT CURSOR  (mouse only; not active on touch devices)
     ============================================================= */
     html.has-custom-cursor,
     html.has-custom-cursor * {
@@ -811,7 +1000,7 @@
       opacity: 1;
     }
 
-    /* لایهٔ داخلی برای تغییر اندازه و رنگ، جدا از حرکت */
+    /* Inner layer for scale and color changes, separate from movement */
     .cursor-dot i,
     .cursor-ring i {
       position: absolute;
@@ -849,7 +1038,7 @@
       box-shadow: 0 0 18px rgba(0, 140, 255, 0.22);
     }
 
-    /* روی دکمه‌ها و پیوندها: رنگ بنفش روشن، حلقه بزرگ‌تر و پرتر */
+    /* On buttons and links: light violet color, larger and fuller ring */
     .cursor-hover .cursor-dot i {
       background: #a79bff;
       box-shadow: 0 0 12px rgba(167, 155, 255, 0.95), 0 0 26px rgba(91, 77, 255, 0.7);
@@ -863,7 +1052,7 @@
       transform: scale(1.55);
     }
 
-    /* هنگام کلیک: حلقه جمع می‌شود */
+    /* While clicking: the ring shrinks */
     .cursor-down .cursor-ring i {
       transform: scale(0.72);
     }
@@ -876,7 +1065,7 @@
       transform: scale(1.5);
     }
 
-    /* موج کوچک هنگام کلیک */
+    /* Small ripple on click */
     .cursor-pulse {
       position: fixed;
       top: 0;
@@ -1175,6 +1364,60 @@
 
         <h1 class="projects-heading">Contact Me</h1>
 
+        <!-- Contact form card -->
+        <div class="contact-card form-card">
+          <form class="contact-form" id="contactForm" novalidate>
+            <input
+              class="form-field"
+              type="text"
+              name="name"
+              id="contactName"
+              placeholder="Name"
+              aria-label="Name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+
+            <input
+              class="form-field"
+              type="email"
+              name="email"
+              id="contactEmail"
+              placeholder="Email"
+              aria-label="Email"
+              autocomplete="email"
+              maxlength="150"
+              required
+            />
+
+            <textarea
+              class="form-field"
+              name="message"
+              id="contactMessage"
+              placeholder="Message"
+              aria-label="Message"
+              maxlength="2000"
+              required
+            ></textarea>
+
+            <button type="submit" class="open-project-btn" id="contactSubmit">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 4 16 8-16 8 3.5-8L4 4Z" />
+                <path d="M7.5 12H20" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="formStatusIcon">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+            <span id="formStatusText"></span>
+          </div>
+        </div>
+
         <div class="contact-grid">
 
           <div class="contact-card">
@@ -1337,6 +1580,138 @@
 
       initToolsToggle('toolsToggleDesktop', 'toolsSubmenuDesktop');
       initToolsToggle('toolsToggleMobile', 'toolsSubmenuMobile');
+    })();
+
+    // Contact form (Formspree)
+    (function () {
+      // Paste your own Formspree endpoint here, for example:
+      // https://formspree.io/f/your-form-id
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwlbobry";
+
+      var form = document.getElementById('contactForm');
+      var submitBtn = document.getElementById('contactSubmit');
+      var status = document.getElementById('formStatus');
+      var statusText = document.getElementById('formStatusText');
+      var statusIcon = document.getElementById('formStatusIcon');
+
+      if (!form) return;
+
+      var nameField = document.getElementById('contactName');
+      var emailField = document.getElementById('contactEmail');
+      var messageField = document.getElementById('contactMessage');
+      var fields = [nameField, emailField, messageField];
+      var hideTimer = null;
+
+      var ICON_SUCCESS = '<path d="m5 12.5 4.5 4.5L19 7.5" />';
+      var ICON_ERROR = '<circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" />';
+
+      function showStatus(type, text, autoHideMs) {
+        clearTimeout(hideTimer);
+
+        status.classList.toggle('error', type === 'error');
+        statusIcon.innerHTML = type === 'error' ? ICON_ERROR : ICON_SUCCESS;
+        statusText.textContent = text;
+        status.classList.add('visible');
+        status.setAttribute('aria-hidden', 'false');
+
+        hideTimer = setTimeout(hideStatus, autoHideMs);
+      }
+
+      function hideStatus() {
+        status.classList.remove('visible');
+        status.setAttribute('aria-hidden', 'true');
+      }
+
+      status.addEventListener('click', function () {
+        clearTimeout(hideTimer);
+        hideStatus();
+      });
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function validate() {
+        var valid = true;
+        var firstInvalid = null;
+
+        fields.forEach(function (field) {
+          var value = field.value.trim();
+          var ok = value.length > 0;
+
+          if (field === emailField) {
+            ok = isValidEmail(value);
+          }
+
+          field.classList.toggle('invalid', !ok);
+
+          if (!ok) {
+            valid = false;
+            if (!firstInvalid) firstInvalid = field;
+          }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+      }
+
+      // Clear the invalid state while the visitor is typing
+      fields.forEach(function (field) {
+        field.addEventListener('input', function () {
+          field.classList.remove('invalid');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!validate()) return;
+
+        if (!FORMSPREE_ENDPOINT) {
+          showStatus('error', 'The form is not configured yet. Please use another contact option.', 4500);
+          return;
+        }
+
+        submitBtn.disabled = true;
+
+        var data = new FormData();
+        data.append('name', nameField.value.trim());
+        data.append('email', emailField.value.trim());
+        data.append('message', messageField.value.trim());
+
+        fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (response) {
+            if (response.ok) {
+              form.reset();
+              showStatus('success', 'Message sent. Thank you!', 4000);
+            } else {
+              return response.json().then(function (result) {
+                var message = 'Something went wrong. Please try again.';
+
+                if (result && result.errors && result.errors.length) {
+                  message = result.errors.map(function (item) {
+                    return item.message;
+                  }).join(', ');
+                }
+
+                showStatus('error', message, 4500);
+              }).catch(function () {
+                showStatus('error', 'Something went wrong. Please try again.', 4500);
+              });
+            }
+          })
+          .catch(function () {
+            showStatus('error', 'Network error. Please check your connection and try again.', 4500);
+          })
+          .then(function () {
+            submitBtn.disabled = false;
+          });
+      });
     })();
 
     // Custom dot cursor (real mouse only, ignores touch and pen)
