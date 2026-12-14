@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Me — Mani Zamzami</title>
+  <title>Mani Zamzami - Contact Me</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/logo.png" />
@@ -601,16 +601,17 @@
       width: 100%;
       margin: 0 0 16px 0;
       padding: 20px 24px;
-      overflow: hidden;
+      overflow: visible;
+      z-index: 5;
     }
 
-    /* Two columns that line up with the card grid below:
-       name + email on the left, a message box of the same height on the right,
-       and the send button centered at the bottom of the card */
+    /* Two columns: name + email + phone on the left,
+       and a message box of the same total height on the right spanning all three rows,
+       with the send button centered at the bottom of the card */
     .contact-form {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: minmax(46px, 1fr) minmax(46px, 1fr) auto;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      grid-template-rows: minmax(46px, 1fr) minmax(46px, 1fr) minmax(46px, 1fr) auto;
       gap: 12px 16px;
       width: 100%;
       margin: 0;
@@ -627,14 +628,19 @@
       grid-row: 2;
     }
 
+    .contact-form .phone-field {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
     .contact-form #contactMessage {
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
     }
 
     .contact-form #contactSubmit {
       grid-column: 1 / -1;
-      grid-row: 3;
+      grid-row: 4;
       justify-self: center;
     }
 
@@ -648,6 +654,7 @@
 
       .contact-form #contactName,
       .contact-form #contactEmail,
+      .contact-form .phone-field,
       .contact-form #contactMessage,
       .contact-form #contactSubmit {
         grid-column: 1;
@@ -731,10 +738,248 @@
       transform: none;
     }
 
+    /* Single-column (phone) layout: taller fields so nothing looks squeezed.
+       Placed after the base field rules and more specific, so these heights always apply. */
+    @container (max-width: 495px) {
+      .contact-card .contact-form input.form-field {
+        height: 52px;
+        min-height: 52px;
+      }
+
+      .contact-card .contact-form textarea.form-field {
+        height: 150px;
+        min-height: 150px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .contact-card .contact-form .phone-field {
+        height: 52px;
+      }
+
+      .contact-card .contact-form .phone-code {
+        min-width: 76px;
+      }
+
+      .contact-card .contact-form {
+        gap: 12px;
+      }
+
+      .contact-card .contact-form #contactSubmit {
+        margin-top: 4px;
+      }
+    }
+
+    /* Dark themed scrollbars (page, mobile menu, message box), same as the country list */
+    .main-content,
+    .mobile-drawer-surface,
+    .contact-form textarea.form-field {
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(180, 205, 255, 0.28) transparent;
+    }
+
+    .main-content::-webkit-scrollbar,
+    .mobile-drawer-surface::-webkit-scrollbar,
+    .contact-form textarea.form-field::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .main-content::-webkit-scrollbar-track,
+    .mobile-drawer-surface::-webkit-scrollbar-track,
+    .contact-form textarea.form-field::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .main-content::-webkit-scrollbar-thumb,
+    .mobile-drawer-surface::-webkit-scrollbar-thumb,
+    .contact-form textarea.form-field::-webkit-scrollbar-thumb {
+      background: rgba(180, 205, 255, 0.22);
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    .main-content::-webkit-scrollbar-thumb:hover,
+    .mobile-drawer-surface::-webkit-scrollbar-thumb:hover,
+    .contact-form textarea.form-field::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 200, 255, 0.45);
+      background-clip: padding-box;
+    }
+
+    .main-content::-webkit-scrollbar-button,
+    .mobile-drawer-surface::-webkit-scrollbar-button,
+    .contact-form textarea.form-field::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* Phone field with country dial code picker */
+    .phone-field {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .phone-field input.form-field {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    .phone-code {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 8px;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .phone-code:hover {
+      border-color: rgba(180, 205, 255, 0.24);
+    }
+
+    .phone-code:focus-visible,
+    .phone-code[aria-expanded="true"] {
+      border-color: rgba(0, 200, 255, 0.55);
+      background: rgba(0, 140, 255, 0.07);
+      box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.12);
+    }
+
+    .phone-code svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.6;
+    }
+
+    .phone-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 260px;
+      max-width: 100%;
+      z-index: 30;
+      padding: 8px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: rgba(8, 14, 30, 0.96);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+
+    .phone-list.open {
+      display: block;
+    }
+
+    .phone-search {
+      width: 100%;
+      height: 32px;
+      margin: 0;
+      padding: 0 10px;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .phone-search::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .phone-search:focus {
+      border-color: rgba(0, 200, 255, 0.55);
+    }
+
+    .phone-options {
+      list-style: none;
+      margin: 6px 0 0 0;
+      padding: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(180, 205, 255, 0.28) transparent;
+    }
+
+    .phone-options::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .phone-options::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 4px 0;
+    }
+
+    .phone-options::-webkit-scrollbar-thumb {
+      background: rgba(180, 205, 255, 0.22);
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    .phone-options::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 200, 255, 0.45);
+      background-clip: padding-box;
+    }
+
+    .phone-options::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .phone-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .phone-option:hover,
+    .phone-option.selected {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .phone-empty {
+      padding: 8px 10px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
     /* Success / error message shown over the form, so the card never changes size */
     .form-status {
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -775,7 +1020,9 @@
 
     @media (max-width: 680px) {
       /* 16px prevents automatic zoom on iOS when a field is focused */
-      .contact-form .form-field {
+      .contact-form .form-field,
+      .phone-code,
+      .phone-search {
         font-size: 16px;
       }
     }
@@ -1391,6 +1638,48 @@
               required
             />
 
+            <div class="phone-field">
+              <button
+                type="button"
+                class="phone-code"
+                id="phoneCodeBtn"
+                data-code="+98"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-label="Country dial code"
+              >
+                <span id="phoneCodeText">+98</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <input
+                class="form-field"
+                type="tel"
+                name="phone"
+                id="contactPhone"
+                placeholder="Phone Number"
+                aria-label="Phone Number"
+                autocomplete="tel-national"
+                inputmode="tel"
+                maxlength="30"
+                required
+              />
+
+              <div class="phone-list" id="phoneList">
+                <input
+                  type="text"
+                  class="phone-search"
+                  id="phoneSearch"
+                  placeholder="Search country"
+                  aria-label="Search country"
+                  autocomplete="off"
+                />
+                <ul class="phone-options" id="phoneOptions" role="listbox" aria-label="Countries"></ul>
+              </div>
+            </div>
+
             <textarea
               class="form-field"
               name="message"
@@ -1598,8 +1887,9 @@
 
       var nameField = document.getElementById('contactName');
       var emailField = document.getElementById('contactEmail');
+      var phoneField = document.getElementById('contactPhone');
       var messageField = document.getElementById('contactMessage');
-      var fields = [nameField, emailField, messageField];
+      var fields = [nameField, emailField, phoneField, messageField];
       var hideTimer = null;
 
       var ICON_SUCCESS = '<path d="m5 12.5 4.5 4.5L19 7.5" />';
@@ -1678,6 +1968,9 @@
         var data = new FormData();
         data.append('name', nameField.value.trim());
         data.append('email', emailField.value.trim());
+        var phoneNumber = phoneField.value.trim();
+        var phoneCode = document.getElementById('phoneCodeBtn').getAttribute('data-code');
+        data.append('phone', phoneNumber ? phoneCode + ' ' + phoneNumber : '');
         data.append('message', messageField.value.trim());
 
         fetch(FORMSPREE_ENDPOINT, {
@@ -1711,6 +2004,122 @@
           .then(function () {
             submitBtn.disabled = false;
           });
+      });
+    })();
+
+    // Country dial code picker
+    (function () {
+      var COUNTRIES = [
+        ['Iran', '+98'], ['Afghanistan', '+93'], ['Albania', '+355'], ['Algeria', '+213'],
+        ['Argentina', '+54'], ['Armenia', '+374'], ['Australia', '+61'], ['Austria', '+43'],
+        ['Azerbaijan', '+994'], ['Bahrain', '+973'], ['Bangladesh', '+880'], ['Belgium', '+32'],
+        ['Brazil', '+55'], ['Canada', '+1'], ['China', '+86'], ['Denmark', '+45'],
+        ['Egypt', '+20'], ['Finland', '+358'], ['France', '+33'], ['Georgia', '+995'],
+        ['Germany', '+49'], ['Greece', '+30'], ['India', '+91'], ['Indonesia', '+62'],
+        ['Iraq', '+964'], ['Ireland', '+353'], ['Israel', '+972'], ['Italy', '+39'],
+        ['Japan', '+81'], ['Jordan', '+962'], ['Kazakhstan', '+7'], ['Kuwait', '+965'],
+        ['Lebanon', '+961'], ['Malaysia', '+60'], ['Mexico', '+52'], ['Netherlands', '+31'],
+        ['New Zealand', '+64'], ['Norway', '+47'], ['Oman', '+968'], ['Pakistan', '+92'],
+        ['Poland', '+48'], ['Portugal', '+351'], ['Qatar', '+974'], ['Russia', '+7'],
+        ['Saudi Arabia', '+966'], ['Singapore', '+65'], ['South Africa', '+27'],
+        ['South Korea', '+82'], ['Spain', '+34'], ['Sweden', '+46'], ['Switzerland', '+41'],
+        ['Syria', '+963'], ['Turkey', '+90'], ['Turkmenistan', '+993'],
+        ['United Arab Emirates', '+971'], ['Ukraine', '+380'], ['United Kingdom', '+44'],
+        ['United States', '+1'], ['Uzbekistan', '+998']
+      ];
+
+      var btn = document.getElementById('phoneCodeBtn');
+      var btnText = document.getElementById('phoneCodeText');
+      var list = document.getElementById('phoneList');
+      var search = document.getElementById('phoneSearch');
+      var options = document.getElementById('phoneOptions');
+      var phoneInput = document.getElementById('contactPhone');
+
+      if (!btn || !list || !search || !options) return;
+
+      var selectedName = 'Iran';
+
+      function render(filter) {
+        var query = (filter || '').trim().toLowerCase();
+        options.innerHTML = '';
+        var count = 0;
+
+        COUNTRIES.forEach(function (item) {
+          if (query && item[0].toLowerCase().indexOf(query) === -1 && item[1].indexOf(query) === -1) {
+            return;
+          }
+
+          var li = document.createElement('li');
+          li.className = 'phone-option' + (item[0] === selectedName ? ' selected' : '');
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(item[0] === selectedName));
+
+          var name = document.createElement('span');
+          name.textContent = item[0];
+          var code = document.createElement('span');
+          code.textContent = item[1];
+          li.appendChild(name);
+          li.appendChild(code);
+
+          li.addEventListener('click', function () {
+            selectedName = item[0];
+            btn.setAttribute('data-code', item[1]);
+            btnText.textContent = item[1];
+            closeList();
+            phoneInput.focus();
+          });
+
+          options.appendChild(li);
+          count++;
+        });
+
+        if (!count) {
+          var empty = document.createElement('li');
+          empty.className = 'phone-empty';
+          empty.textContent = 'No results';
+          options.appendChild(empty);
+        }
+      }
+
+      function openList() {
+        render('');
+        search.value = '';
+        list.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        search.focus();
+
+        var selected = options.querySelector('.selected');
+        if (selected) selected.scrollIntoView({ block: 'nearest' });
+      }
+
+      function closeList() {
+        list.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        if (list.classList.contains('open')) {
+          closeList();
+        } else {
+          openList();
+        }
+      });
+
+      search.addEventListener('input', function () {
+        render(search.value);
+      });
+
+      document.addEventListener('pointerdown', function (e) {
+        if (!list.classList.contains('open')) return;
+        if (list.contains(e.target) || btn.contains(e.target)) return;
+        closeList();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && list.classList.contains('open')) {
+          closeList();
+          btn.focus();
+        }
       });
     })();
 
